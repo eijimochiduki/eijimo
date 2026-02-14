@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LP ジェネレーター</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>LP ジェネレーター</h1>
+    <p class="subtitle">商品写真からランディングページを自動生成</p>
+  </header>
+
+  <main class="app-main">
+    <!-- API Key -->
+    <section id="api-key-section" class="section">
+      <label for="api-key-input">OpenAI API キー</label>
+      <div class="api-key-row">
+        <input type="password" id="api-key-input" placeholder="sk-..." autocomplete="off">
+        <button id="api-key-toggle" type="button" title="表示/非表示">&#128065;</button>
+      </div>
+      <p class="hint">APIキーはブラウザのセッション内のみに保存され、サーバーには送信されません。</p>
+    </section>
+
+    <!-- Upload -->
+    <section id="upload-section" class="section">
+      <div id="drop-zone" class="drop-zone">
+        <div class="drop-zone-content">
+          <div class="upload-icon">&#128247;</div>
+          <p class="drop-text">商品画像をドラッグ＆ドロップ</p>
+          <p class="drop-subtext">または</p>
+          <label for="file-input" class="file-select-btn">ファイルを選択</label>
+          <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </div>
+      </div>
+      <div id="image-preview" class="image-preview" hidden>
+        <img id="preview-img" src="" alt="選択した画像">
+        <button id="remove-image" class="remove-btn" type="button" title="画像を削除">&#10005;</button>
+      </div>
+    </section>
+
+    <!-- Generate -->
+    <section id="generate-section" class="section">
+      <button id="generate-btn" class="primary-btn" disabled>ランディングページを生成</button>
+    </section>
+
+    <!-- Loading -->
+    <section id="loading-section" class="section" hidden>
+      <div class="loader">
+        <div class="spinner"></div>
+        <p>AIが画像を分析中...</p>
+        <p class="loading-sub">商品の特徴を読み取り、ランディングページを生成しています</p>
+      </div>
+    </section>
+
+    <!-- Error -->
+    <div id="error-display" class="error-display" hidden>
+      <p id="error-message"></p>
+      <button id="error-dismiss" class="text-btn" type="button">閉じる</button>
+    </div>
+
+    <!-- Result -->
+    <section id="result-section" class="section" hidden>
+      <h2>生成結果</h2>
+      <div class="result-actions">
+        <button id="preview-btn" class="secondary-btn" type="button">新しいタブで開く</button>
+        <button id="download-btn" class="primary-btn" style="width:auto; padding:10px 24px;" type="button">HTMLをダウンロード</button>
+        <button id="regenerate-btn" class="text-btn" type="button">再生成する</button>
+      </div>
+      <div class="preview-container">
+        <iframe id="preview-iframe" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/upload.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
